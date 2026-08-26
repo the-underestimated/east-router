@@ -386,7 +386,7 @@ def createWAMessage(dataMasterEastRoute, whatsAppMessage, WAMessageDate):
     # =====================================================
     # HEADER
     # =====================================================
-    outputMessage = (
+    output = (
         "Selamat Malam,\n"
         "Berikut registrasi pesawat yang akan digunakan untuk "
         "rute non HUB di area Timur dan Internasional "
@@ -457,7 +457,7 @@ def createWAMessage(dataMasterEastRoute, whatsAppMessage, WAMessageDate):
 
 
                 # Look up remarks
-                matching_rows = dataMasterEastRoute[dataMasterEastRoute["AC REGISTRATION"] == ac_registration]
+                matching_rows = dataMasterEastRoute[dataMasterEastRoute["AC used"] == ac_registration]
 
 
                 if len(matching_rows) > 0:
@@ -487,7 +487,7 @@ def createWAMessage(dataMasterEastRoute, whatsAppMessage, WAMessageDate):
 
         output += "\n"
 
-        location_number += 1
+        locationNumber += 1
 
 
     # =====================================================
@@ -540,7 +540,7 @@ def createWAMessage(dataMasterEastRoute, whatsAppMessage, WAMessageDate):
             # Look up remarks
             # ---------------------------------------------
 
-            matchingRows = dataMasterEastRoute[dataMasterEastRoute["AC REGISTRATION"] == ac_registration]
+            matchingRows = dataMasterEastRoute[dataMasterEastRoute["AC used"] == ac_registration]
 
 
             if len(matchingRows) > 0:

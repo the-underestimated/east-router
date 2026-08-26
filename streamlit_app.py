@@ -4,6 +4,8 @@ import functions as fn
 import numpy as np
 import datetime
 import openpyxl
+import traceback
+
 
 st.title("East Route-r by Gz.")
 
@@ -41,5 +43,6 @@ if dataRaw is not None and textACEastRoute is not None:
             st.header("Generated Report")
             st.code(finalReport, language='markdown')
 
-        except Exception as errorCode:
-            st.error(f"Error: {errorCode}")
+        except Exception as e:
+            st.error(f"Error: {e}")
+            st.code(traceback.format_exc())
